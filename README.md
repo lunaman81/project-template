@@ -1,37 +1,35 @@
 # Project Template
 
-A ready-to-go project scaffold for building with Claude Code. Clone it, open it, paste the starter prompt, and you're building.
+A starter template for building new projects with Claude Code.
 
-## Setup
+## How to use this template
 
-1. Clone this repo (or use it as a GitHub template)
-2. Open the folder in Claude Code
+1. Use this repo as a GitHub template (click "Use this template" on GitHub) to create a new repo
+2. Open the new repo in Claude Code
 3. Paste this as your first message:
 
 ```
 My project is called [NAME]. It [one sentence about what it does]. Let's get started.
 ```
 
-Claude reads the CLAUDE.md system file automatically, asks you two questions (outcome + constraints), restates the smallest problem to solve, and starts executing.
+Claude reads the CLAUDE.md automatically, asks you three questions (what does done look like, smallest version, what should this NOT do), then starts planning and building.
 
-## What's Included
+## What's included
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| `CLAUDE.md` | Operating system for every session — build workflow, QA, push rules, session close protocol |
-| `push-wrapper.js` | Enforced QA → changelog → version tag → commit → push pipeline |
-| `run.js` | Entry point: `--code`, `--push`, `--live` modes (customize stubs for your project) |
-| `CHANGELOG.md` | Auto-populated version log (managed by push-wrapper) |
-| `session-log.md` | Session-level build log (managed by Claude per CLAUDE.md) |
-| `learnings.md` | Session-level lessons learned (managed by Claude per CLAUDE.md) |
-| `run.log` | Push success/failure log |
+| `CLAUDE.md` | Instructions for how Claude should work with you — planning, verification, session management |
+| `tasks/todo.md` | Where Claude writes the plan before coding — checkable task list |
+| `tasks/lessons.md` | Running log of mistakes and the rules that prevent them |
+| `session-log.md` | End-of-session log — what changed, what's open, what to check next |
+| `CHANGELOG.md` | Version history of changes |
 
-## Push Commands
+## How it works
 
-```bash
-node run.js --code "feat: add login page"    # Push code changes
-node run.js --push                           # Batch data push (customize stub)
-node run.js --live                           # Live integration push (customize stub)
-```
+The CLAUDE.md file tells Claude to:
 
-No push goes through without: passing tests + QA report + P1s resolved + docs updated + changelog entry.
+- **Ask before building** — three questions to scope the work
+- **Plan before coding** — write tasks to `tasks/todo.md` and confirm with you
+- **Verify everything** — never mark something done without proving it works
+- **Learn from mistakes** — log lessons to `tasks/lessons.md` so the same mistake doesn't happen twice
+- **Log every session** — update `session-log.md` so the next session picks up where this one left off
