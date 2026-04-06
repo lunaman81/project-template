@@ -22,6 +22,12 @@ Never mark a task complete without proving it works.
 Run tests, check logs, confirm the output is visible and correct.
 Ask yourself: "Would a senior developer approve this?" If not, fix it first.
 
+# Push Rules
+- Update CHANGELOG.md with what changed and why before pushing
+- Use clear commit messages: "type: what changed — why"
+- Push only after verification passes
+- Never push broken code — if tests fail, fix first
+
 # Elegance
 For any non-trivial change, ask: "Is there a more elegant solution?"
 If a fix feels hacky, implement the clean version instead.
