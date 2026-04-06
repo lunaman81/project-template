@@ -42,7 +42,7 @@ Review tasks/lessons.md at every session start.
 If the same mistake appears twice, rewrite the rule.
 
 # Session
-- Read tasks/lessons.md and any project-specific CLAUDE.md at session start
+- Read tasks/lessons.md and docs/ folder at session start
 - Update session-log.md before ending:
   - Last change made
   - How it was verified
